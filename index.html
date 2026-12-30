@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klab Soft: sitios web, apps y sistemas a medida</title>
+<meta name="description" content="Hacemos sitios web, tiendas, apps y sistemas de gestión para negocios de todo el país. Sitios web desde USD 180, con testing incluido.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#10272b; --gris:#4c6165; --linea:#cbd8d7; --bruma:#e9f1f0;
+  --verde:#0b6a67; --verde-hondo:#0a3f42; --coral:#e4704f;
+  --margen:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--tinta);background:#fff;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.caja{max-width:1360px;margin-inline:auto;padding-inline:var(--margen)}
+h1,h2{font-stretch:112%;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,5.6rem);line-height:1.02}
+h2{font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1.08}
+h3{font-size:1.35rem;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+p{max-width:62ch}
+.suave{color:var(--gris)}
+.boton{display:inline-block;background:var(--verde);color:#fff;text-decoration:none;font:inherit;font-weight:600;border:0;padding:15px 24px;border-radius:4px;cursor:pointer}
+.boton:hover{background:var(--verde-hondo)}
+.enlace{font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--coral)}
+.enlace:hover{color:var(--verde)}
+
+/* encabezado */
+.arriba{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--linea)}
+.arriba .caja{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.arriba img{width:148px;height:auto}
+.menu{display:flex;align-items:center;gap:30px;font-size:1rem}
+.menu a{text-decoration:none}
+.menu a:not(.boton):hover{color:var(--verde);text-decoration:underline;text-underline-offset:6px}
+.menu .boton{padding:11px 18px}
+.abrir{display:none}
+
+/* portada */
+.portada{padding-block:clamp(48px,8vw,112px) clamp(36px,5vw,64px)}
+.portada .bajo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:clamp(24px,3vw,40px)}
+.portada .bajo p{font-size:1.25rem;max-width:46ch}
+.acciones{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.toma{margin:0;background:var(--verde-hondo)}
+.toma video{width:100%;height:clamp(300px,62vh,680px);object-fit:cover}
+.pie-toma{padding-block:16px;font-size:1rem;color:var(--gris);max-width:1360px}
+
+section{scroll-margin-top:76px}
+.bloque{padding-block:clamp(72px,9vw,136px)}
+
+/* trabajos */
+.trabajos h2{margin-bottom:clamp(36px,4vw,60px)}
+.trabajo{display:block}
+.trabajo .marco{position:relative;background:var(--bruma);overflow:hidden}
+.trabajo .marco>img{width:100%;height:auto}
+.grande .marco{padding:clamp(20px,5vw,72px) clamp(20px,5vw,72px) 0;padding-right:clamp(20px,16vw,250px)}
+.grande .marco .cel{position:absolute;right:clamp(16px,4vw,64px);bottom:0;width:clamp(96px,17vw,240px)}
+.ficha{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;gap:12px 40px;padding-top:22px;align-items:baseline}
+.sistema{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,4vw,56px);align-items:end;margin-top:clamp(56px,6vw,88px)}
+.sistema p{margin-block:8px 14px}
+.par{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,4vw,56px);margin-top:clamp(56px,6vw,88px)}
+.par .marco img{aspect-ratio:16/10;object-fit:cover}
+.par .segundo{margin-top:clamp(0px,9vw,130px)}
+.par h3{margin-top:20px}
+.par p{margin-block:6px 12px}
+
+/* servicios */
+.servicios{background:var(--bruma)}
+.servicios .cabeza{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
+.lista{list-style:none;padding:0;border-top:2px solid var(--tinta)}
+.lista>li{display:grid;grid-template-columns:4fr 7fr auto;gap:8px 40px;padding-block:26px;border-bottom:1px solid #b5c8c6;align-items:baseline}
+.lista h3{font-size:clamp(1.35rem,2vw,1.75rem)}
+.puntos{padding-left:1.1em;margin-top:12px;columns:2;column-gap:40px}
+.puntos li{break-inside:avoid;padding-block:3px}
+.puntos li::marker{color:var(--verde)}
+
+/* prueba en vivo */
+.prueba{background:var(--verde-hondo);color:#fff}
+.prueba .caja{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px)}
+.prueba p{margin-top:20px;color:#d3e4e2}
+
+
+
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-weight:600;padding-bottom:16px}
+td,tbody th{padding:17px 0;border-top:1px solid #3a686a;vertical-align:baseline;text-align:left;font-weight:400}
+tr:last-child>*{border-bottom:1px solid #3a686a}
+td{text-align:right;white-space:nowrap;padding-left:20px;font-weight:600}
+tbody th small{display:block;font-size:.95rem;color:#a9c6c4}
+.bien{color:#8fe0cf}.mal{color:#ffb29b}
+.garantias{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.garantias dt{font-weight:600}.garantias dd{margin:4px 0 0;color:#d3e4e2}
+
+/* pasos */
+.pasos{list-style:none;padding:0;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:clamp(36px,4vw,56px)}
+.pasos li{counter-increment:p;border-top:2px solid var(--tinta);padding-top:18px}
+.pasos h3::before{content:counter(p) ". ";color:var(--verde)}
+.pasos p{margin-top:8px}
+
+/* precios */
+.precios{border-top:1px solid var(--linea)}
+.precio-web{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,6vw,96px);margin-top:clamp(36px,4vw,56px);padding-bottom:clamp(40px,5vw,64px)}
+.monto{white-space:nowrap;font-size:clamp(3.2rem,5.6vw,5.2rem);font-stretch:112%;font-weight:600;letter-spacing:-.04em;line-height:1;margin:10px 0 18px}
+.monto small{font-size:1.15rem;font-weight:400;letter-spacing:0;font-stretch:100%;display:block;margin-bottom:8px}
+.incluye{list-style:none;padding:0}
+.incluye li{padding-block:11px;border-bottom:1px solid var(--linea)}
+.incluye li:first-child{border-top:1px solid var(--linea)}
+.otros{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px)}
+.otros .incluye{margin-block:18px 24px}
+.precio-web .boton{margin-top:26px}
+
+/* nosotros */
+.nosotros{border-top:1px solid var(--linea)}
+.nosotros .caja{display:grid;grid-template-columns:6fr 6fr;gap:clamp(36px,6vw,96px);align-items:center}
+.nosotros p{margin-top:20px}
+.nosotros video{width:100%;background:#cfcac5}
+.nosotros figcaption{font-size:1rem;color:var(--gris);padding-top:12px}
+.nosotros figure{margin:0}
+
+/* preguntas */
+.preguntas{background:var(--bruma)}
+.preguntas .caja{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,6vw,96px)}
+details{border-bottom:1px solid #b5c8c6}
+details:first-child{border-top:2px solid var(--tinta)}
+summary{cursor:pointer;padding-block:20px;font-weight:600;font-size:1.15rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--verde);font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:22px}
+
+/* contacto */
+.contacto .caja{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,6vw,96px)}
+.contacto .datos p{margin-top:20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form>div,form>button,form>small{min-width:0}
+.ancho{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:1rem;margin-bottom:6px}
+label span{font-weight:400;color:var(--gris)}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #7b9092;border-radius:4px;padding:12px 14px}
+textarea{min-height:130px;resize:vertical}
+form .boton{justify-self:start}
+form small{grid-column:1/-1;font-size:1rem;color:var(--gris)}
+.trampa{position:absolute;left:-9999px}
+
+footer{border-top:1px solid var(--linea);padding-block:36px;font-size:1rem}
+footer .caja{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}
+footer img{width:130px;height:auto}
+footer nav{display:flex;gap:10px 24px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  .portada .bajo,.ficha,.sistema,.par,.servicios .cabeza,.lista>li,.prueba .caja,.precio-web,.otros,.nosotros .caja,.preguntas .caja,.contacto .caja{grid-template-columns:minmax(0,1fr)}
+  .par .segundo{margin-top:0}
+  .garantias,.pasos{grid-template-columns:1fr 1fr}
+  .abrir{display:block;font:inherit;font-weight:600;background:none;border:1px solid #7b9092;border-radius:4px;padding:9px 14px;color:inherit}
+  .menu{display:none;position:absolute;inset:100% 0 auto;background:#fff;border-bottom:1px solid var(--linea);flex-direction:column;align-items:flex-start;gap:18px;padding:24px var(--margen) 28px;font-size:1.15rem}
+  .abierto .menu{display:flex}
+}
+@media (max-width:560px){
+  .puntos{columns:1}
+  .pasos,.garantias,form{grid-template-columns:minmax(0,1fr)}
+  .grande .marco{padding:20px 64px 0 20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="arriba" id="arriba">
+  <div class="caja">
+    <a href="#inicio"><img src="logo.png" width="440" height="122" alt="Klab Soft, inicio"></a>
+    <button class="abrir" id="abrir" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#trabajos">Trabajos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#precios">Precios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a class="boton" href="#contacto">Pedir presupuesto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="inicio">
+  <div class="caja portada">
+    <h1>Hacemos sitios, apps y sistemas. Y los probamos antes de entregarlos.</h1>
+    <div class="bajo">
+      <p class="suave">Somos Klab Soft, un equipo argentino de desarrollo y testing. Trabajamos con negocios de todo el país, desde la primera página web hasta el sistema que ordena la empresa.</p>
+      <div class="acciones">
+        <a class="boton" href="#contacto">Pedir presupuesto</a>
+        <a class="enlace" href="#trabajos">Ver trabajos</a>
+      </div>
+    </div>
+  </div>
+  <figure class="toma">
+    <video id="drone" src="drone.mp4" poster="drone-poster.jpg" muted loop playsinline preload="metadata" aria-label="Vista aérea de una planta industrial con tanques y galpones"></video>
+  </figure>
+  <p class="caja pie-toma">Filmación aérea con drone, usada en el sitio de PulsePro.</p>
+</section>
+
+<section class="bloque trabajos" id="trabajos">
+  <div class="caja">
+    <h2>Trabajos</h2>
+    <article class="trabajo grande">
+      <div class="marco">
+        <img src="trabajo-pulsepro.jpg" width="1440" height="900" alt="Portada del sitio de PulsePro en computadora">
+        <img class="cel" src="trabajo-pulsepro-celular.jpg" width="500" height="1000" alt="El mismo sitio en un celular">
+      </div>
+      <div class="ficha">
+        <h3>PulsePro, ingeniería industrial</h3>
+        <p class="suave">Sitio institucional con video aéreo en la portada, servicios, pedido de cotización y contacto directo por WhatsApp.</p>
+        <a class="enlace" href="https://diegolegui7.github.io/pulsepro/" target="_blank" rel="noopener">Ver el sitio de PulsePro</a>
+      </div>
+    </article>
+    <article class="trabajo sistema">
+      <div>
+        <h3>Klab CRM, atención al cliente</h3>
+        <p class="suave">Sistema propio que junta en una sola bandeja los mensajes de mail, Instagram y WhatsApp. Cada consulta queda como un caso con responsable, prioridad e historial.</p>
+        <a class="enlace" href="https://diegolegui7.github.io/klab-crm/" target="_blank" rel="noopener">Probar la demo del CRM</a>
+      </div>
+      <div class="marco"><img src="trabajo-crm.jpg" width="1440" height="900" loading="lazy" alt="Bandeja del CRM con casos de ejemplo de mail, Instagram y WhatsApp"></div>
+    </article>
+    <div class="par">
+      <article class="trabajo">
+        <div class="marco"><img src="trabajo-sushimoto.jpg" width="1440" height="900" loading="lazy" alt="Portada del sitio de Sushimoto, delivery de sushi"></div>
+        <h3>Sushimoto, delivery en Caballito</h3>
+        <p class="suave">Carta completa con precios, combos y promos. El pedido sale por WhatsApp.</p>
+        <a class="enlace" href="https://diegolegui7.github.io/sushimoto-delivery/" target="_blank" rel="noopener">Ver el sitio de Sushimoto</a>
+      </article>
+      <article class="trabajo segundo">
+        <div class="marco"><img src="trabajo-inmobiliarias.jpg" width="1440" height="900" loading="lazy" alt="Portada de la demo de recorridos para inmobiliarias"></div>
+        <h3>Recorridos para inmobiliarias</h3>
+        <p class="suave">Demo propia: se entra a un departamento y se mira en 360°. El edificio es ficticio y sus imágenes están hechas con IA.</p>
+        <a class="enlace" href="https://diegolegui7.github.io/klab-inmobiliarias/" target="_blank" rel="noopener">Probar la demo</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bloque servicios" id="servicios">
+  <div class="caja">
+    <div class="cabeza">
+      <h2>Qué hacemos</h2>
+      <p class="suave">Podés empezar por una sola cosa y sumar el resto cuando lo necesites.</p>
+    </div>
+    <ul class="lista">
+      <li><h3>Desarrollo web</h3><p>Sitios institucionales y landing pages rápidas, adaptadas al celular y listas para aparecer en Google.</p><a class="enlace" href="#contacto" data-servicio="Sitio web">Consultar</a></li>
+      <li><h3>Tiendas online</h3><p>Catálogo, carrito, medios de pago y un panel para gestionar los pedidos.</p><a class="enlace" href="#contacto" data-servicio="Tienda online">Consultar</a></li>
+      <li><h3>Software a medida</h3><p>Sistemas de gestión, turnos o stock, armados según cómo trabaja tu negocio. Como nuestro CRM, donde entran las consultas de esta página.</p><a class="enlace" href="#contacto" data-servicio="Software a medida">Consultar</a></li>
+      <li><h3>Apps móviles</h3><p>Aplicaciones para Android e iOS, para que tus clientes te tengan a mano en el teléfono.</p><a class="enlace" href="#contacto" data-servicio="App móvil">Consultar</a></li>
+      <li><h3>Automatización e IA</h3><p>Chatbots, procesos automáticos e integraciones que se ocupan de las tareas repetidas.</p><a class="enlace" href="#contacto" data-servicio="Automatización e IA">Consultar</a></li>
+      <li><h3>Testing y QA</h3><p>Probamos tu software como lo usaría un cliente, para encontrar los errores antes de que te cuesten ventas.</p><a class="enlace" href="#contacto" data-servicio="Testing y QA">Consultar</a></li>
+      <li><h3>Filmación con drone</h3><div><p>Filmamos tu local, tu planta o tu obra y lo usamos en tu sitio. Tus clientes ven el lugar real desde que entran.</p>
+        <ul class="puntos"><li>Tomas aéreas de tu negocio</li><li>Video de portada optimizado para web</li><li>Fluido en celular y computadora</li><li>Imágenes propias en lugar de fotos de stock</li></ul></div>
+        <a class="enlace" href="#contacto" data-servicio="Sitio web con video de drone">Consultar</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloque prueba" id="prueba">
+  <div class="caja">
+    <div>
+      <h2>Probamos todo, también esta página</h2>
+      <p>Venimos del análisis de sistemas y el testing. Todo lo que hacemos pasa por control de calidad antes de llegar a tus manos.</p>
+      <p>Esta tabla es un ejemplo: son controles que se hicieron solos sobre este sitio cuando lo abriste.</p>
+
+    </div>
+    <table>
+      <caption id="resumen" aria-live="polite">Corriendo las pruebas</caption>
+      <tbody id="resultados"></tbody>
+    </table>
+    <dl class="garantias">
+      <div><dt>Casos de prueba reales</dt><dd>Cada pantalla y cada flujo, antes de publicar.</dd></div>
+      <div><dt>Todos los dispositivos</dt><dd>Celular, tablet y computadora, en distintos navegadores.</dd></div>
+      <div><dt>Seguridad</dt><dd>Certificado HTTPS y buenas prácticas desde el primer día.</dd></div>
+      <div><dt>Acompañamiento</dt><dd>Seguimos con vos después del lanzamiento.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="bloque" id="proceso">
+  <div class="caja">
+    <h2>Cómo trabajamos</h2>
+    <ol class="pasos">
+      <li><h3>Charlamos</h3><p class="suave">Nos contás tu idea y tus objetivos. Te pasamos una propuesta con precio y plazo por escrito.</p></li>
+      <li><h3>Diseñamos</h3><p class="suave">Armamos el diseño y la estructura. Lo ves y lo ajustamos con vos antes de programar.</p></li>
+      <li><h3>Desarrollamos y probamos</h3><p class="suave">Programamos tu proyecto y lo testeamos en cada etapa.</p></li>
+      <li><h3>Lanzamos</h3><p class="suave">Lo publicamos, te enseñamos a usarlo y seguimos disponibles.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bloque precios" id="precios">
+  <div class="caja">
+    <h2>Precios</h2>
+    <div class="precio-web">
+      <div>
+        <h3>Sitio web</h3>
+        <p class="monto"><small>desde</small>USD 180</p>
+        <p class="suave">Para que tu negocio tenga presencia profesional en internet.</p>
+        <a class="boton" href="#contacto" data-servicio="Sitio web">Quiero mi sitio</a>
+      </div>
+      <ul class="incluye">
+        <li>Diseño personalizado</li><li>Adaptado a celular y tablet</li><li>Botón de WhatsApp y formulario de contacto</li><li>Optimización básica para Google (SEO)</li><li>Certificado de seguridad HTTPS</li><li>Ayuda con el dominio y el hosting</li><li>Testing antes de publicar</li>
+      </ul>
+    </div>
+    <div class="otros">
+      <div>
+        <h3>Tienda online</h3><p class="suave">Para vender tus productos por internet. Precio según el proyecto.</p>
+        <ul class="incluye"><li>Catálogo de productos y carrito</li><li>Integración con medios de pago</li><li>Panel para gestionar pedidos</li><li>Diseño adaptado a celular</li><li>Testing completo de la compra</li></ul>
+        <a class="enlace" href="#contacto" data-servicio="Tienda online">Pedir presupuesto de tienda</a>
+      </div>
+      <div>
+        <h3>Software y apps</h3><p class="suave">Sistemas, apps y automatizaciones. Precio según el proyecto.</p>
+        <ul class="incluye"><li>Relevamiento y análisis de tu proceso</li><li>Sistemas web de gestión</li><li>Apps móviles para Android e iOS</li><li>Automatizaciones e IA</li><li>Plan de pruebas QA incluido</li></ul>
+        <a class="enlace" href="#contacto" data-servicio="Software a medida">Pedir presupuesto de software</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque nosotros" id="nosotros">
+  <div class="caja">
+    <div>
+      <h2>Hablás directo con quien desarrolla</h2>
+      <p>Klab viene de KnowledgeLab Software. Nacimos de la experiencia en análisis de sistemas, desarrollo y testing en proyectos reales, y sabemos lo que cuesta un error en producción.</p>
+      <p>Te explicamos las cosas en claro, acordamos precio y plazo desde el inicio, y usamos herramientas actuales que pueden crecer con tu negocio.</p>
+    </div>
+    <figure>
+      <video src="klab-intro.mp4" poster="klab-intro-poster.jpg" controls playsinline preload="none" aria-label="Presentación de la mascota de Klab Soft"></video>
+      <figcaption>Nuestra mascota: el cangrejo del logo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="bloque preguntas" id="preguntas">
+  <div class="caja">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      <details><summary>¿Cuánto tarda en estar listo mi sitio?</summary><p>Depende del alcance del proyecto. Antes de empezar te damos un plazo concreto por escrito, junto con el presupuesto.</p></details>
+      <details><summary>¿Necesito tener dominio y hosting?</summary><p>No hace falta que tengas nada. Te asesoramos para elegir el dominio y el hosting que mejor se adapten a tu proyecto y te ayudamos a configurarlos.</p></details>
+      <details><summary>¿Voy a poder modificar el contenido después?</summary><p>Sí. Según el proyecto, te dejamos la forma de actualizar textos e imágenes, o podés pedirnos los cambios a nosotros.</p></details>
+      <details><summary>¿Qué incluye el testing profesional?</summary><p>Probamos tu sitio o sistema en distintos dispositivos y navegadores, revisamos formularios, enlaces y flujos completos, y corregimos lo que encontremos antes de publicar.</p></details>
+      <details><summary>¿Trabajan con clientes de todo el país?</summary><p>Sí. Trabajamos de forma 100% online, así que no importa dónde estés.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="bloque contacto" id="contacto">
+  <div class="caja">
+    <div class="datos">
+      <h2>Contanos qué necesitás</h2>
+      <p class="suave">Te respondemos en menos de 24 horas con una propuesta, sin compromiso.</p>
+      <p><a class="enlace" href="mailto:comercial@klabsoftware.com">comercial@klabsoftware.com</a></p>
+      <p><a class="enlace" href="https://www.instagram.com/klab.soft/" target="_blank" rel="noopener">@klab.soft en Instagram</a></p>
+    </div>
+    <form id="contactForm" novalidate>
+      <div><label for="f-name">Nombre</label><input id="f-name" required autocomplete="name"></div>
+      <div><label for="f-biz">Empresa <span>(opcional)</span></label><input id="f-biz" autocomplete="organization"></div>
+      <div><label for="f-mail">Email</label><input id="f-mail" type="email" required autocomplete="email"></div>
+      <div><label for="f-tel">WhatsApp <span>(opcional)</span></label><input id="f-tel" type="tel" autocomplete="tel"></div>
+      <div><label for="f-svc">¿Qué necesitás?</label>
+        <select id="f-svc"><option>Sitio web</option><option>Tienda online</option><option>App móvil</option><option>Software a medida</option><option>Automatización e IA</option><option>Testing y QA</option><option>Sitio web con video de drone</option><option>Todavía no sé, quiero asesoramiento</option></select></div>
+      <div><label for="f-doc">CUIT, CUIL o DNI <span>(opcional)</span></label><input id="f-doc" inputmode="numeric" autocomplete="off" maxlength="20"></div>
+      <div class="ancho"><label for="f-msg">Tu proyecto</label><textarea id="f-msg" required></textarea></div>
+      <input class="trampa" type="text" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="boton" type="submit">Enviar consulta</button>
+      <small id="f-status" role="status">Te respondemos por mail y, si dejás tu número, también por WhatsApp.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="caja">
+    <img src="logo.png" width="440" height="122" loading="lazy" alt="Klab Soft, KnowledgeLab Software">
+    <nav aria-label="Pie de página"><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#precios">Precios</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+    <p>© <span id="year">2026</span> Klab Soft</p>
+  </div>
+</footer>
+
+<script>
+/* CONFIGURACIÓN: todos los contactos van a este email */
+const CONFIG = { email: 'comercial@klabsoftware.com', crm: 'https://klab-crm.onrender.com/api/consulta' };
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$('#year').textContent = new Date().getFullYear();
+
+/* menú en celular */
+const cerrar = () => { $('#arriba').classList.remove('abierto'); $('#abrir').setAttribute('aria-expanded', 'false'); };
+$('#abrir').addEventListener('click', e => e.target.setAttribute('aria-expanded', $('#arriba').classList.toggle('abierto')));
+$$('#menu a').forEach(a => a.addEventListener('click', cerrar));
+addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+/* cada "Consultar" deja elegido el servicio en el formulario */
+$$('[data-servicio]').forEach(a => a.addEventListener('click', () => { $('#f-svc').value = a.dataset.servicio; }));
+
+/* video aéreo: se mueve solo a la vista, y nunca si la persona pidió menos movimiento */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  new IntersectionObserver(([e]) => { const v = $('#drone'); e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .05 }).observe($('#drone'));
+else $('#drone').controls = true;
+
+/* pruebas en vivo: cada una mide algo de esta página y puede fallar */
+const pruebas = [
+  ['Los enlaces internos llevan a una sección que existe', () => {
+    const l = $$('a[href^="#"]'), rotos = l.filter(a => !document.getElementById(a.hash.slice(1)));
+    return [!rotos.length, `${l.length - rotos.length} de ${l.length}`];
+  }],
+  ['Las imágenes cargan', async () => {
+    const u = [...new Set($$('img').map(i => i.src))];
+    const ok = await Promise.all(u.map(s => new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = s; })));
+    const n = ok.filter(Boolean).length; return [n === u.length, `${n} de ${u.length}`];
+  }],
+  ['Cada imagen tiene descripción para lectores de pantalla', () => {
+    const i = $$('img'), n = i.filter(x => x.alt.trim()).length; return [n === i.length, `${n} de ${i.length}`];
+  }],
+  ['Cada campo del formulario tiene su etiqueta', () => {
+    const c = $$('form input:not(.trampa), form select, form textarea'), n = c.filter(x => x.labels.length).length; return [n === c.length, `${n} de ${c.length}`];
+  }],
+  ['Nada se sale del ancho de tu pantalla', () => {
+    const d = document.documentElement; return [d.scrollWidth <= d.clientWidth, `${d.clientWidth} px`];
+  }],
+  ['La conexión es segura', () => [isSecureContext, isSecureContext ? 'Sí' : 'No']],
+  ['La página quedó lista en menos de 3 segundos', () => {
+    const t = performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd / 1000;
+    return [t < 3, `${t.toLocaleString('es-AR', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} s`];
+  }]
+];
+async function probar() {
+  const cuerpo = $('#resultados'); let bien = 0;
+  cuerpo.replaceChildren(); $('#resumen').textContent = 'Corriendo las pruebas';
+  for (const [nombre, f] of pruebas) {
+    let ok = false, dato = 'Sin resultado';
+    try { [ok, dato] = await f(); } catch {}
+    const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td'), sm = document.createElement('small');
+    th.scope = 'row'; th.textContent = nombre; sm.textContent = dato; th.append(sm);
+    td.textContent = ok ? 'Bien' : 'A corregir'; td.className = ok ? 'bien' : 'mal';
+    tr.append(th, td); cuerpo.append(tr); bien += ok;
+  }
+  $('#resumen').textContent = `${bien} de ${pruebas.length} pruebas pasaron en tu navegador`;
+}
+
+addEventListener('load', probar);
+
+/* formulario: igual que el sitio actual (CRM + copia por mail) */
+const nuevoId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+let consultaId = nuevoId();
+$('#contactForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target, btn = form.querySelector('button'), st = $('#f-status'), ROJO = '#b23a1b';
+  const n = $('#f-name'), em = $('#f-mail'), m = $('#f-msg');
+  const okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+  const control = [[n, !!n.value.trim()], [em, okMail], [m, !!m.value.trim()]];
+  control.forEach(([f, ok]) => { f.style.borderColor = ok ? '' : ROJO; f.setAttribute('aria-invalid', !ok); });
+  const falta = control.find(([, ok]) => !ok);
+  if (falta) { st.textContent = 'Completá nombre, un email válido y de qué se trata tu proyecto.'; st.style.color = ROJO; falta[0].focus(); return; }
+  if ($('#f-honey').value) return; // bot
+  const svc = $('#f-svc').value;
+  const campos = { nombre: n, documento: $('#f-doc'), mail: em, telefono: $('#f-tel'), consulta: m };
+  Object.values(campos).forEach(f => f.style.borderColor = '');
+  btn.disabled = true; st.style.color = ''; st.textContent = 'Enviando…';
+  try {
+    let caso = null;
+    try {
+      const c = await fetch(CONFIG.crm, {
+        method: 'POST', signal: AbortSignal.timeout(12000), headers: { 'Content-Type': 'application/json', 'X-Klab': '1' },
+        body: JSON.stringify({ id: consultaId, de: 'web', area: 'ventas', nombre: n.value, empresa: $('#f-biz').value, documento: campos.documento.value, mail: em.value, telefono: campos.telefono.value, consulta: `${svc}: ${m.value.trim()}` })
+      });
+      const j = await c.json().catch(() => ({}));
+      if (c.status === 400 && campos[j.campo]) { st.textContent = j.error; st.style.color = ROJO; campos[j.campo].style.borderColor = ROJO; campos[j.campo].focus(); return; }
+      if (c.ok) caso = j.caso;
+    } catch {}
+    const copia = fetch(`https://formsubmit.co/ajax/${CONFIG.email}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `Nueva consulta web: ${svc} - ${n.value.trim()}`, _template: 'table', _replyto: em.value.trim(),
+        Nombre: n.value.trim(), Empresa: $('#f-biz').value.trim() || '-', Email: em.value.trim(),
+        Telefono: $('#f-tel').value.trim() || '-', Documento: campos.documento.value.trim() || '-', Servicio: svc, Mensaje: m.value.trim(), 'Caso en el CRM': caso ? `#${caso}` : 'No entró: cargar a mano'
+      })
+    }).then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok || String(d.success) === 'false') throw new Error(d.message || r.status); });
+    if (caso) copia.catch(() => {}); else await copia;
+    consultaId = nuevoId();
+    const tel = campos.telefono.value.trim(), como = [tel && `por WhatsApp al ${tel}`, `por mail a ${em.value.trim()}`].filter(Boolean).join(' y ');
+    form.reset(); st.textContent = `Recibimos tu consulta.${caso ? ` Tu número de caso es ${caso}.` : ''} Te vamos a escribir ${como}.`; st.style.color = 'var(--verde)';
+  } catch {
+    st.innerHTML = `No pudimos enviar el mensaje. Escribinos a <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.`; st.style.color = ROJO;
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>
